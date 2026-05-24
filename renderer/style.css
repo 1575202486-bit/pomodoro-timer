@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', 'Microsoft YaHei', sans-serif;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+}
+
+.app-container {
+  width: 380px;
+  min-height: 500px;
+  background: linear-gradient(160deg, #FFF5F5 0%, #FFE8EC 40%, #FCE4EC 100%);
+  border-radius: 28px;
+  box-shadow:
+    0 8px 32px rgba(255, 154, 158, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 28px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-container::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(255, 183, 197, 0.35) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.app-container::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(255, 200, 180, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ---- Title Bar ---- */
+.title-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  font-size: 14px;
+  font-weight: 700;
+  color: #E57373;
+  letter-spacing: 0.5px;
+  -webkit-app-region: drag;
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(229, 115, 115, 0.15);
+  color: #E57373;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  -webkit-app-region: no-drag;
+  z-index: 10;
+  position: relative;
+}
+
+.close-btn:hover {
+  background: #EF5350;
+  color: #fff;
+}
+
+/* ---- Timer Card ---- */
+.timer-card {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 8px 0 20px;
+  z-index: 2;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(229, 115, 115, 0.1);
+  stroke-width: 10;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke: #E57373;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 552.92;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.4s linear, stroke 0.5s ease;
+}
+
+/* Timer display centered inside ring */
+.timer-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.time-text {
+  font-size: 48px;
+  font-weight: 800;
+  color: #4A3030;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.mode-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #E57373;
+  background: rgba(229, 115, 115, 0.1);
+  padding: 3px 14px;
+  border-radius: 12px;
+}
+
+/* ---- Session Count ---- */
+.session-count {
+  font-size: 13px;
+  color: #B5838D;
+  font-weight: 600;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+
+/* ---- Controls ---- */
+.controls {
+  display: flex;
+  gap: 14px;
+  z-index: 2;
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.25s;
+  font-family: inherit;
+  position: relative;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-primary {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF8A80 0%, #E57373 100%);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(229, 115, 115, 0.4);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 28px rgba(229, 115, 115, 0.55);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.btn-primary .btn-icon {
+  font-size: 22px;
+}
+
+.btn-secondary {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #fff;
+  color: #B5838D;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px) scale(1.05);
+  color: #E57373;
+}
+
+.btn-secondary .btn-icon {
+  font-size: 18px;
+}
+
+/* ---- Running state ---- */
+.app-container.running .timer-card {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.app-container.running .progress-ring-fill {
+  animation: pulse-color 4s ease-in-out infinite;
+}
+
+@keyframes pulse-color {
+  0%, 100% { stroke: #E57373; }
+  50% { stroke: #FF8A80; }
+}
+
+/* ---- Break mode ---- */
+.app-container.break-mode {
+  background: linear-gradient(160deg, #F5FFF5 0%, #E8F5E9 40%, #E8F8F0 100%);
+}
+
+.app-container.break-mode .progress-ring-fill {
+  stroke: #81C784;
+}
+
+.app-container.break-mode .mode-label {
+  color: #66BB6A;
+  background: rgba(129, 199, 132, 0.12);
+}
+
+.app-container.break-mode .btn-primary {
+  background: linear-gradient(135deg, #81C784 0%, #66BB6A 100%);
+  box-shadow: 0 6px 20px rgba(129, 199, 132, 0.4);
+}
+
+.app-container.break-mode .btn-primary:hover {
+  box-shadow: 0 8px 28px rgba(129, 199, 132, 0.55);
+}
+
+.app-container.break-mode .close-btn {
+  background: rgba(129, 199, 132, 0.12);
+  color: #66BB6A;
+}
+
+.app-container.break-mode .close-btn:hover {
+  background: #66BB6A;
+  color: #fff;
+}
+
+.app-container.break-mode .logo {
+  color: #66BB6A;
+}
+
+/* ---- Finished bounce ---- */
+@keyframes finish-bounce {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  25% { transform: translate(-50%, -50%) scale(1.08); }
+  50% { transform: translate(-50%, -50%) scale(0.95); }
+  75% { transform: translate(-50%, -50%) scale(1.04); }
+}
+
+.timer-display.finished {
+  animation: finish-bounce 0.6s ease-in-out;
+}

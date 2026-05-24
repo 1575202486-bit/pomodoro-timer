@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="title-bar">
+      <span class="logo">🍅 番茄钟</span>
+      <button class="close-btn" id="closeBtn">✕</button>
+    </div>
+
+    <div class="timer-card" id="timerCard">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-ring-bg" cx="100" cy="100" r="88" />
+        <circle class="progress-ring-fill" cx="100" cy="100" r="88" id="progressRing" />
+      </svg>
+      <div class="timer-display">
+        <span class="time-text" id="timeDisplay">25:00</span>
+        <span class="mode-label" id="modeLabel">🍅 专注</span>
+      </div>
+    </div>
+
+    <div class="session-count" id="sessionCount">
+      今日完成：0 个番茄
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="startPauseBtn">
+        <span class="btn-icon">▶</span>
+        <span class="btn-text">开始</span>
+      </button>
+      <button class="btn btn-secondary" id="resetBtn">
+        <span class="btn-icon">↺</span>
+        <span class="btn-text">重置</span>
+      </button>
+      <button class="btn btn-secondary" id="skipBtn">
+        <span class="btn-icon">⏭</span>
+        <span class="btn-text">跳过</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="notification.js"></script>
+  <script src="timer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
